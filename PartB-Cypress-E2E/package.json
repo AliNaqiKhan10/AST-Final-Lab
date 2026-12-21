@@ -1,0 +1,19 @@
+{
+  "name": "cypress-e2e-lab",
+  "version": "1.0.0",
+  "description": "Cypress End-to-End testing lab (Part B) - tests against saucedemo.com",
+  "scripts": {
+    "test": "cypress run",
+    "test:login": "cypress run --spec cypress/e2e/login.cy.js",
+    "test:navigation": "cypress run --spec cypress/e2e/navigation.cy.js",
+    "test:form": "cypress run --spec cypress/e2e/form.cy.js",
+    "test:task2": "cypress run --spec cypress/e2e/assertions.cy.js",
+    "open": "cypress open"
+  },
+  "keywords": ["cypress", "e2e", "testing", "automation"],
+  "author": "Ali Naqi Khan",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^14.0.0"
+  }
+}

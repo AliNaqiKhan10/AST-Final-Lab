@@ -1,0 +1,85 @@
+Task 1C - Output of 'mvn test' BEFORE step definitions existed.
+Cucumber reports every step as UNDEFINED and prints Java snippets to implement.
+Captured by temporarily pointing cucumber.glue at an empty package.
+============================================================
+
+You can implement missing steps with the snippets below:
+
+@Given("an empty cart")
+public void an_empty_cart() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@When("the customer adds {int} {string}")
+public void the_customer_adds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the cart should contain {int} {string}")
+public void the_cart_should_contain(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the subtotal should be ${double}")
+public void the_subtotal_should_be_$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Given("the customer adds {int} {string}")
+public void the_customer_adds(Integer int1, String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@When("the customer removes {string}")
+public void the_customer_removes(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the cart should not contain {string}")
+public void the_cart_should_not_contain(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the cart should be empty")
+public void the_cart_should_be_empty() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the cart total should be ${double}")
+public void the_cart_total_should_be_$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the shipping cost should be ${double}")
+public void the_shipping_cost_should_be_$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@Then("the discounted subtotal should be ${double}")
+public void the_discounted_subtotal_should_be_$(Double double1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@When("the customer applies the code SAVE10")
+public void the_customer_applies_the_code_save10() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+@When("the customer adds these items:")
+public void the_customer_adds_these_items(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,

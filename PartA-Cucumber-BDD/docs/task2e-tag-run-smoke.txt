@@ -1,0 +1,27 @@
+
+@regression @smoke
+Scenario: Add one item to the cart     # features/cart.feature:19
+  Given an empty cart                  # steps.CartSteps.an_empty_cart()
+  When the customer adds 1 "Pen"       # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the cart should contain 1 "Pen" # steps.CartSteps.the_cart_should_contain(int,java.lang.String)
+  And the subtotal should be $2.00     # steps.CartSteps.the_subtotal_should_be(int)
+
+@regression @smoke
+Scenario: Adding the same item twice increases its quantity # features/cart.feature:25
+  Given an empty cart                                       # steps.CartSteps.an_empty_cart()
+  When the customer adds 3 "Notebook"                       # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  And the customer adds 2 "Notebook"                        # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the cart should contain 5 "Notebook"                 # steps.CartSteps.the_cart_should_contain(int,java.lang.String)
+  And the subtotal should be $25.00                         # steps.CartSteps.the_subtotal_should_be(int)
+
+@regression @smoke
+Scenario: An empty cart totals zero  # features/cart.feature:40
+  Given an empty cart                # steps.CartSteps.an_empty_cart()
+  Then the cart should be empty      # steps.CartSteps.the_cart_should_be_empty()
+  And the cart total should be $0.00 # steps.CartSteps.the_cart_total_should_be(int)
+
+3 Scenarios (3 passed)
+12 Steps (12 passed)
+0m0.427s
+
+

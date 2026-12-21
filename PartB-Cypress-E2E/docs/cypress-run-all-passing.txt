@@ -1,0 +1,163 @@
+It looks like this is your first time using Cypress: 14.5.4
+
+[STARTED] Task without title.
+[TITLE]  Verified Cypress!       C:\Users\pc\AppData\Local\Cypress\Cache\14.5.4\Cypress
+[SUCCESS]  Verified Cypress!       C:\Users\pc\AppData\Local\Cypress\Cache\14.5.4\Cypress
+
+Opening Cypress...
+
+
+DevTools listening on ws://127.0.0.1:50861/devtools/browser/5a5fbd85-67aa-48b4-9be6-97cdca1c4380
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        14.5.4                                                                         │
+  │ Browser:        Electron 130 (headless)                                                        │
+  │ Node Version:   v24.18.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          4 found (assertions.cy.js, form.cy.js, login.cy.js, navigation.cy.js)          │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  assertions.cy.js                                                                (1 of 4)
+
+
+  Task 2 - assertions, aliases and custom commands
+    √ Assertion type 1 - be.visible (header logo) (2823ms)
+    √ Assertion type 2 - have.text (page title) (1227ms)
+    √ Assertion type 3 - have.attr (product image has a src) (1488ms)
+    √ Negative assertion - no error message exists on a successful page (1208ms)
+    √ Alias practice - save an element and reuse it (1215ms)
+    √ Finds an element by its text and captures a screenshot (2412ms)
+
+
+  6 passing (11s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     assertions.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Semesters\Semester 8\AST\Final\PartB-Cypress-E2E\cypress\screenshots\assertio    (1000x1866)
+     ns.cy.js\inventory-page.png                                                                    
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  form.cy.js                                                                      (2 of 4)
+
+
+  Form test (saucedemo checkout)
+    √ Form Test 1: completing the checkout form confirms the order (2598ms)
+
+
+  1 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     form.cy.js                                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  login.cy.js                                                                     (3 of 4)
+
+
+  Login tests (saucedemo)
+    √ Login Test 1: valid credentials land on the inventory page (1225ms)
+    √ Login Test 2: an incorrect password shows an error message (1423ms)
+    √ Login Test 3: empty fields show a validation message (252ms)
+
+
+  3 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     login.cy.js                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  navigation.cy.js                                                                (4 of 4)
+
+
+  Navigation tests (saucedemo)
+    √ Navigation Test 1: opening a product shows its detail page (1629ms)
+    √ Navigation Test 2: visiting cart then back to products shows the right heading on each (1261ms)
+
+
+  2 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     navigation.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  assertions.cy.js                         00:10        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  form.cy.js                               00:02        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  login.cy.js                              00:03        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  navigation.cy.js                         00:02        2        2        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:19       12       12        -        -        -  
+

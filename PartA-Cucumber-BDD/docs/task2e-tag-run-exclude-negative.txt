@@ -1,0 +1,141 @@
+
+@regression @smoke
+Scenario: Add one item to the cart     # features/cart.feature:19
+  Given an empty cart                  # steps.CartSteps.an_empty_cart()
+  When the customer adds 1 "Pen"       # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the cart should contain 1 "Pen" # steps.CartSteps.the_cart_should_contain(int,java.lang.String)
+  And the subtotal should be $2.00     # steps.CartSteps.the_subtotal_should_be(int)
+
+@regression @smoke
+Scenario: Adding the same item twice increases its quantity # features/cart.feature:25
+  Given an empty cart                                       # steps.CartSteps.an_empty_cart()
+  When the customer adds 3 "Notebook"                       # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  And the customer adds 2 "Notebook"                        # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the cart should contain 5 "Notebook"                 # steps.CartSteps.the_cart_should_contain(int,java.lang.String)
+  And the subtotal should be $25.00                         # steps.CartSteps.the_subtotal_should_be(int)
+
+@regression
+Scenario: Remove an item from the cart      # features/cart.feature:31
+  Given an empty cart                       # steps.CartSteps.an_empty_cart()
+  Given the customer adds 1 "Backpack"      # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  And the customer adds 1 "Pen"             # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  When the customer removes "Pen"           # steps.CartSteps.the_customer_removes(java.lang.String)
+  Then the cart should contain 1 "Backpack" # steps.CartSteps.the_cart_should_contain(int,java.lang.String)
+  But the cart should not contain "Pen"     # steps.CartSteps.the_cart_should_not_contain(java.lang.String)
+  And the subtotal should be $40.00         # steps.CartSteps.the_subtotal_should_be(int)
+
+@regression @smoke
+Scenario: An empty cart totals zero  # features/cart.feature:40
+  Given an empty cart                # steps.CartSteps.an_empty_cart()
+  Then the cart should be empty      # steps.CartSteps.the_cart_should_be_empty()
+  And the cart total should be $0.00 # steps.CartSteps.the_cart_total_should_be(int)
+
+@regression
+Scenario: Subtotal of mixed items    # features/cart.feature:44
+  Given an empty cart                # steps.CartSteps.an_empty_cart()
+  When the customer adds 2 "Pen"     # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  And the customer adds 3 "Notebook" # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  And the customer adds 1 "Backpack" # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the subtotal should be $59.00 # steps.CartSteps.the_subtotal_should_be(int)
+
+@regression
+Scenario: Shipping is charged on a small order # features/cart.feature:50
+  Given an empty cart                          # steps.CartSteps.an_empty_cart()
+  When the customer adds 8 "Notebook"          # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the subtotal should be $40.00           # steps.CartSteps.the_subtotal_should_be(int)
+  And the shipping cost should be $5.00        # steps.CartSteps.the_shipping_cost_should_be(int)
+  And the cart total should be $45.00          # steps.CartSteps.the_cart_total_should_be(int)
+
+@regression
+Scenario: Shipping is free on a larger order    # features/cart.feature:56
+  Given an empty cart                           # steps.CartSteps.an_empty_cart()
+  When the customer adds 2 "Backpack"           # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  Then the discounted subtotal should be $80.00 # steps.CartSteps.the_discounted_subtotal_should_be(int)
+  And the shipping cost should be $0.00         # steps.CartSteps.the_shipping_cost_should_be(int)
+  And the cart total should be $80.00           # steps.CartSteps.the_cart_total_should_be(int)
+
+@regression
+Scenario: SAVE10 takes ten percent off any subtotal # features/cart.feature:62
+  Given an empty cart                               # steps.CartSteps.an_empty_cart()
+  Given the customer adds 1 "Headphones"            # steps.CartSteps.the_customer_adds(int,java.lang.String)
+  When the customer applies the code SAVE10         # steps.CartSteps.the_customer_applies_the_code(java.lang.String)
+  Then the discounted subtotal should be $54.00     # steps.CartSteps.the_discounted_subtotal_should_be(int)
+  And the cart total should be $54.00               # steps.CartSteps.the_cart_total_should_be(int)
+
+@regression
+Scenario: SAVE20 is refused when the subtotal is just under $100                          # features/cart.feature:72
+  Given an empty cart                                                                     # steps.CartSteps.an_empty_cart()
+  When the customer adds these items:                                                     # steps.CartSteps.the_customer_adds_these_items(io.cucumber.datatable.DataTable)
+    | item     | quantity |
+    | Pen      | 2        |
+    | Notebook | 3        |
+    | Backpack | 2        |
+  Then the subtotal should be $99.00                                                      # steps.CartSteps.the_subtotal_should_be(int)
+  When the customer tries to apply the code SAVE20                                        # steps.CartSteps.the_customer_tries_to_apply_the_code(java.lang.String)
+  Then the operation should be rejected with "SAVE20 requires a subtotal of $100 or more" # steps.CartSteps.the_operation_should_be_rejected_with(java.lang.String)
+
+@regression
+Scenario: SAVE20 applies once the subtotal reaches $100 # features/cart.feature:82
+  Given an empty cart                                   # steps.CartSteps.an_empty_cart()
+  When the customer adds these items:                   # steps.CartSteps.the_customer_adds_these_items(io.cucumber.datatable.DataTable)
+    | item       | quantity |
+    | Backpack   | 1        |
+    | Headphones | 1        |
+  And the customer applies the code SAVE20              # steps.CartSteps.the_customer_applies_the_code(java.lang.String)
+  Then the discounted subtotal should be $80.00         # steps.CartSteps.the_discounted_subtotal_should_be(int)
+  And the cart total should be $80.00                   # steps.CartSteps.the_cart_total_should_be(int)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:102
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 5 pens, 4 notebooks, 0 backpacks and 0 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code SAVE10                                   # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "$32.00"                                     # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:103
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 0 pens, 2 notebooks, 1 backpacks and 0 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code none                                     # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "$50.00"                                     # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:104
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 0 pens, 8 notebooks, 0 backpacks and 0 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code none                                     # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "$45.00"                                     # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:105
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 0 pens, 0 notebooks, 1 backpacks and 1 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code SAVE20                                   # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "$80.00"                                     # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:106
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 2 pens, 3 notebooks, 2 backpacks and 0 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code SAVE20                                   # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "SAVE20 requires a subtotal of $100 or more" # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:107
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 0 pens, 0 notebooks, 1 backpacks and 0 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code FREE50                                   # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "Invalid code"                               # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+@regression
+Scenario Outline: Discount codes and the shipping boundary                # features/cart.feature:108
+  Given an empty cart                                                     # steps.CartSteps.an_empty_cart()
+  When the customer has 0 pens, 0 notebooks, 0 backpacks and 1 headphones # steps.CartSteps.the_customer_has(int,int,int,int)
+  And attempts the discount code SAVE10                                   # steps.CartSteps.attempts_the_discount_code(java.lang.String)
+  Then the outcome should be "$54.00"                                     # steps.CartSteps.the_outcome_should_be(java.lang.String)
+
+17 Scenarios (17 passed)
+77 Steps (77 passed)
+0m0.745s
+
+

@@ -1,0 +1,14 @@
+# Part A — Maven build output
+PartA-Cucumber-BDD/target/
+
+# Part B — Cypress / Node
+PartB-Cypress-E2E/node_modules/
+PartB-Cypress-E2E/cypress/screenshots/
+PartB-Cypress-E2E/cypress/videos/
+
+# Part C — DVWA local artifacts
+PartC-DVWA-SQLi/evidence/dvwa_cookies.txt
+
+# Common
+*.log
+.DS_Store
