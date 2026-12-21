@@ -110,3 +110,5 @@ mvn test -D"cucumber.filter.tags=not @negative"
 - `task1d-all-scenarios-pass.txt` — full run, 21/21 passing.
 - `task2e-tag-run-smoke.txt` — `@smoke` run (3 scenarios).
 - `task2e-tag-run-exclude-negative.txt` — `not @negative` run (17 scenarios).
+- `all-test-pass.png` — screenshot of all 21 scenarios / 96 steps passing (`mvn test`).
+- `smoke-tests.png` — screenshot of a tag run (`mvn test -Dcucumber.filter.tags=@smoke`): 3 scenarios run, 18 skipped.
