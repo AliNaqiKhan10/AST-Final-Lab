@@ -81,4 +81,6 @@ The trickiest part was that the navigation and checkout tests each need an alrea
 
 ## Screenshots
 
+- `docs/all-tests-pass.png` — `npm test` run with all 12 tests passing (4 specs, "All specs passed!").
+
 Run `npm test` and screenshot the passing summary table, or `npm run open` and screenshot the green runner. Failure screenshots (if any) land in `cypress/screenshots/`.
