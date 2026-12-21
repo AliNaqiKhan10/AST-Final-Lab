@@ -1,8 +1,9 @@
 # CSE482 — Automated Software Testing · Final Lab Project
 
-All three parts live in this single repository.
-
-**Repository:** https://github.com/AliNaqiKhan10/AST-Final-Lab
+> ## 🔗 GitHub Repository
+> ### **https://github.com/AliNaqiKhan10/AST-Final-Lab**
+>
+> All three parts (A, B, C) live in this single repository.
 
 | Part | Topic | Local folder |
 |------|-------|--------------|
